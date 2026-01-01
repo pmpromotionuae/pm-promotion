@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PM Promotion Ltd | Motorsport Partnerships</title>
+  <meta name="description" content="PM Promotion Ltd (UAE). Conectamos pilotos profesionales, equipos, organizadores, sponsors y managers para crear alianzas de alto rendimiento en motorsport." />
+
+  <!-- Typography close to the mock: luxury serif + clean sans + mono accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --panel: rgba(0,0,0,.48);
+      --panel2: rgba(0,0,0,.34);
+      --border: rgba(255,255,255,.14);
+      --border2: rgba(255,255,255,.10);
+      --shadow: 0 30px 90px rgba(0,0,0,.55);
+      --radius: 28px;
+
+      --serif: "Cinzel", serif;
+      --sans: "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      --max: 1200px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x:hidden;
+      background:#05070c;
+    }
+
+    /* Full-bleed paddock background */
+    body::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(255,255,255,.10), transparent 60%),
+        linear-gradient(180deg, rgba(5,7,12,.65), rgba(5,7,12,.92)),
+        url("bg-motorsport.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: saturate(.98) contrast(1.05);
+      transform: scale(1.03);
+    }
+
+    /* Fine grain */
+    body::after{
+      content:"";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events:none;
+      opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 38px 18px 70px;
+      display:flex;
+      justify-content:center;
+    }
+
+    /* Center “glass” panel like the mock */
+    .panel{
+      width: min(1100px, 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,.52), rgba(0,0,0,.38));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow:hidden;
+    }
+    .panel::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(900px 380px at 50% 0%, rgba(255,255,255,.10), transparent 62%),
+        radial-gradient(650px 280px at 20% 20%, rgba(255,255,255,.06), transparent 60%),
+        radial-gradient(650px 280px at 85% 40%, rgba(255,255,255,.05), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .panel > *{position:relative}
+
+    /* Top brand block */
+    .top{
+      padding: 38px 26px 18px;
+      text-align:center;
+    }
+
+    .logo{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom: 14px;
+    }
+    /* Responsive big logo like the mock */
+    .logo img{
+      height: clamp(80px, 9vw, 120px);
+      width:auto;
+      filter:
+        drop-shadow(0 0 18px rgba(255,255,255,.20))
+        drop-shadow(0 18px 40px rgba(0,0,0,.65));
+    }
+
+    .brand-title{
+      font-family: var(--serif);
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      font-size: clamp(28px, 3.4vw, 44px);
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    /* Mid nav row with separators */
+    .subnav{
+      display:flex;
+      justify-content:center;
+      gap: 18px;
+      flex-wrap:wrap;
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--border2);
+      border-bottom: 1px solid var(--border2);
+      background: rgba(0,0,0,.18);
+    }
+    .subnav a, .subnav button{
+      font-family: var(--serif);
+      font-size: 16px;
+      color: rgba(255,255,255,.84);
+      background: transparent;
+      border: 0;
+      padding: 6px 10px;
+      cursor:pointer;
+    }
+    .subnav a:hover{color:#fff}
+    .sep{
+      opacity:.55;
+      font-family: var(--serif);
+      padding: 6px 0;
+      user-select:none;
+    }
+    .lang{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      font-family: var(--serif);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+    }
+    .lang button{
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .9px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: rgba(255,255,255,.70);
+    }
+    .lang button.active{
+      color: rgba(255,255,255,.92);
+      border-color: rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+    }
+
+    /* Hero text */
+    .hero{
+      padding: 34px 26px 10px;
+      text-align:center;
+    }
+    .hero h1{
+      font-family: var(--serif);
+      font-weight: 600;
+      letter-spacing: .6px;
+      font-size: clamp(34px, 4.2vw, 58px);
+      margin: 0 0 16px;
+      line-height: 1.10;
+      text-shadow: 0 10px 34px rgba(0,0,0,.55);
+    }
+    .hero p{
+      margin: 0 auto;
+      max-width: 78ch;
+      color: rgba(255,255,255,.76);
+      font-size: clamp(15px, 1.25vw, 18px);
+      line-height: 1.75;
+      text-shadow: 0 10px 30px rgba(0,0,0,.55);
+    }
+
+    /* Four feature columns like the mock bottom row */
+    .features{
+      padding: 28px 26px 34px;
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 26px;
+      align-items:start;
+      text-align:center;
+    }
+    @media (max-width: 980px){
+      .features{grid-template-columns: repeat(2, minmax(0, 1fr));}
+    }
+    @media (max-width: 560px){
+      .features{grid-template-columns: 1fr;}
+      .subnav{gap: 10px;}
+    }
+
+    .feat{
+      padding-top: 6px;
+      position: relative;
+    }
+    .feat:not(:first-child)::before{
+      content:"";
+      position:absolute;
+      left: -13px;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      background: rgba(255,255,255,.10);
+    }
+    @media (max-width: 980px){
+      .feat:not(:first-child)::before{display:none;}
+    }
+
+    .feat .k{
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 3.8px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.70);
+      margin-bottom: 10px;
+    }
+    .feat .v{
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.65;
+      color: rgba(255,255,255,.82);
+      margin: 0;
+    }
+
+    /* Sections below (minimal) */
+    .section{
+      padding: 0 26px 26px;
+    }
+    .section-card{
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      padding: 18px 18px;
+      margin-top: 14px;
+    }
+    .section h2{
+      font-family: var(--serif);
+      font-size: 22px;
+      letter-spacing: .4px;
+      margin: 14px 0 8px;
+      text-transform: none;
+    }
+    .bullets{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap: 10px;
+      color: rgba(255,255,255,.74);
+      line-height: 1.65;
+    }
+    .bullets strong{color: rgba(255,255,255,.90)}
+    
+    /* --- Elegant section typography (professional editorial) --- */
+    .section h2{
+      font-family: var(--serif);
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.88);
+    }
+
+    .section-card{
+      background: linear-gradient(180deg, rgba(0,0,0,.30), rgba(0,0,0,.18));
+      border: 1px solid rgba(255,255,255,.11);
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+    }
+
+    .bullets{
+      gap: 16px;
+    }
+    .bullets li{
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .bullets strong{
+      display:block;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: .2px;
+      color: rgba(255,255,255,.92);
+      margin-bottom: 8px;
+    }
+
+    /* Main copy: justified, editorial feel */
+    .bullets span{
+      display:block;
+      font-family: var(--sans);
+      font-weight: 350;
+      font-size: 15.5px;
+      line-height: 1.85;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      color: rgba(255,255,255,.74);
+      max-width: 90ch;
+    }
+
+              }
+.legal{
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: rgba(255,255,255,.70);
+    }
+
+    footer{
+      padding: 18px 26px 26px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+      color: rgba(255,255,255,.65);
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    footer a{ text-decoration: underline; text-underline-offset: 3px; }
+  
+    /* --- Refined color typography (no drop caps) --- */
+    .bullets strong{
+      color: #ffffff;
+      opacity: .92;
+    }
+
+    /* Subtle tonal variation per block */
+    .bullets li:nth-child(1) span{ color: rgba(255,255,255,.78); }
+    .bullets li:nth-child(2) span{ color: rgba(255,255,255,.72); }
+    .bullets li:nth-child(3) span{ color: rgba(255,255,255,.76); }
+    .bullets li:nth-child(4) span{ color: rgba(255,255,255,.70); }
+
+    /* Emphasis inside text */
+    .bullets span strong,
+    .bullets span b{
+      color: rgba(255,255,255,.88);
+      font-weight: 500;
+    }
+
+    /* Section-specific nuance */
+    #network .bullets span{
+      letter-spacing: .1px;
+    }
+
+
+    /* --- Racing font for section key points only --- */
+    .bullets strong{
+      font-family: 'Orbitron', 'IBM Plex Mono', sans-serif;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      font-size: 15px;
+    }
+
+
+    /* --- Contact section single-row layout --- */
+    .contact-row{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .contact-item{
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      font-family: var(--sans);
+      color: rgba(255,255,255,.80);
+    }
+    .contact-label{
+      font-family: 'Orbitron', 'IBM Plex Mono', sans-serif;
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.90);
+    }
+
+
+    /* --- Unify description font for 'Qué hacemos' and 'Red de valor' --- */
+    #what .bullets span,
+    #network .bullets span{
+      font-family: var(--sans);
+      font-weight: 350;
+      letter-spacing: .1px;
+    }
+
+
+    /* --- FORCE unified description font (ES + EN) --- */
+    #what .bullets span,
+    #network .bullets span,
+    html[lang="es"] #what .bullets span,
+    html[lang="es"] #network .bullets span,
+    html[lang="en"] #what .bullets span,
+    html[lang="en"] #network .bullets span{
+      font-family: var(--sans) !important;
+      font-weight: 350 !important;
+      letter-spacing: .1px;
+    }
+
+
+    /* --- Section spacing & separators --- */
+    .section{
+      margin-top: 64px;
+      position: relative;
+    }
+
+    .section::before{
+      content:"";
+      display:block;
+      width: 140px;
+      height: 1px;
+      margin: 0 auto 36px;
+      background: linear-gradient(
+        to right,
+        rgba(255,255,255,0),
+        rgba(255,255,255,.25),
+        rgba(255,255,255,0)
+      );
+    }
+
+    /* First section should not have separator above */
+    .section:first-of-type::before{
+      display:none;
+    }
+
+    /* Extra breathing room after section cards */
+    .section-card{
+      margin-top: 22px;
+    }
+
+    /* Larger spacing on desktop for premium feel */
+    @media (min-width: 1024px){
+      .section{
+        margin-top: 88px;
+      }
+      .section::before{
+        margin-bottom: 44px;
+      }
+    }
+
+
+    /* --- Legal sections: smaller size & distinct typography --- */
+    #privacy,
+    #disclaimer{
+      margin-top: 72px;
+    }
+
+    #privacy h2,
+    #disclaimer h2{
+      font-size: 18px;
+      letter-spacing: .6px;
+      opacity: .75;
+    }
+
+    #privacy .section-card,
+    #disclaimer .section-card{
+      background: rgba(0,0,0,.15);
+    }
+
+    #privacy .section-card p,
+    #disclaimer .section-card p,
+    #privacy .section-card span,
+    #disclaimer .section-card span{
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: rgba(255,255,255,.65);
+      text-align: justify;
+    }
+
+
+    /* --- FINAL FORCE: Network descriptions identical to 'Qué hacemos' --- */
+    #network .bullets span{
+      font-family: var(--sans) !important;
+      font-weight: 350 !important;
+      font-size: 15.5px !important;
+      line-height: 1.85 !important;
+      letter-spacing: .1px !important;
+      text-align: justify !important;
+      text-justify: inter-word !important;
+      hyphens: auto !important;
+      color: rgba(255,255,255,.74) !important;
+    }
+
+
+    /* --- Justify legal sections text --- */
+    #privacy .section-card p,
+    #disclaimer .section-card p,
+    #privacy .section-card span,
+    #disclaimer .section-card span{
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+
+    /* --- FORCE justify for legal blocks (Privacy / Disclaimer) --- */
+    #privacy .legal,
+    #disclaimer .legal{
+      text-align: justify !important;
+      text-justify: inter-word !important;
+      hyphens: auto !important;
+      -webkit-hyphens: auto !important;
+      -ms-hyphens: auto !important;
+    }
+    #privacy .legal p,
+    #disclaimer .legal p{
+      text-align: justify !important;
+      text-justify: inter-word !important;
+      hyphens: auto !important;
+      -webkit-hyphens: auto !important;
+      -ms-hyphens: auto !important;
+      margin: 0 0 10px 0;
+    }
+
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+    <main class="panel" id="top" role="main" aria-label="PM Promotion Ltd">
+      <header class="top">
+        <div class="logo">
+          <img src="logo-pm-promotion.png" alt="PM Promotion Ltd Logo">
+        </div>
+        <h1 class="brand-title">PM PROMOTION LTD</h1>
+      </header>
+
+      <nav class="subnav" aria-label="Secciones">
+        <a href="#what" data-i18n="nav.what">Qué hacemos</a>
+        <span class="sep">-</span>
+        <a href="#network" data-i18n="nav.network">Red</a>
+        <span class="sep">-</span>
+        <a href="#contact" data-i18n="nav.contact">Contacto</a>
+        <span class="sep">-</span>
+
+        <div class="lang" aria-label="Language switcher">
+          <button id="btn-es" class="active" type="button">ES</button>
+          <button id="btn-en" type="button">EN</button>
+        </div>
+      </nav>
+
+      <section class="hero" aria-label="Presentación">
+        <h1 data-i18n="hero.title">Relaciones estratégicas<br/>en el mundo del motorsport</h1>
+        <p data-i18n="hero.lead">
+          PM Promotion Ltd (UAE) se especializa en establecer relaciones de valor entre pilotos profesionales,
+          equipos de carreras, organizadores de eventos, sponsors y managers, creando sinergias que impulsan
+          rendimiento, visibilidad y oportunidades reales.
+        </p>
+      </section>
+
+      <section class="features" aria-label="Pilares">
+        <div class="feat">
+          <div class="k" data-i18n="feat.focus.k">ENFOQUE</div>
+          <p class="v" data-i18n="feat.focus.v">Partnerships estratégicos<br/>y acuerdos de alto nivel.</p>
+        </div>
+        <div class="feat">
+          <div class="k" data-i18n="feat.goal.k">OBJETIVO</div>
+          <p class="v" data-i18n="feat.goal.v">Conectar talento, recursos<br/>y marcas con visión a largo plazo.</p>
+        </div>
+        <div class="feat">
+          <div class="k" data-i18n="feat.scope.k">ALCANCE</div>
+          <p class="v" data-i18n="feat.scope.v">Proyectos internacionales<br/>con base en UAE.</p>
+        </div>
+        <div class="feat">
+          <div class="k" data-i18n="feat.style.k">ESTILO</div>
+          <p class="v" data-i18n="feat.style.v">Discreción, profesionalidad<br/>y ejecución eficaz.</p>
+        </div>
+      </section>
+
+      <section class="section" id="what">
+        <h2 data-i18n="what.title">Qué hacemos</h2>
+        <div class="section-card">
+          <ul class="bullets">
+            <li>
+              <strong data-i18n="what.li1.t">Matchmaking</strong>
+              <span data-i18n="what.li1.d">
+                Diseñamos y ejecutamos conexiones estratégicas entre pilotos profesionales, equipos de competición y programas deportivos.
+                Analizamos perfiles, objetivos, timing competitivo y contexto de cada campeonato para asegurar encajes reales,
+                sostenibles y alineados con la proyección deportiva y comercial de cada parte.
+              </span>
+            </li>
+            <li>
+              <strong data-i18n="what.li2.t">Sponsors</strong>
+              <span data-i18n="what.li2.d">
+                Identificamos, negociamos y estructuramos acuerdos con sponsors alineados con cada proyecto.
+                Definimos propuestas de valor claras, derechos de imagen, activaciones medibles y planes de visibilidad
+                enfocados a generar retorno, posicionamiento y relaciones a largo plazo.
+              </span>
+            </li>
+            <li>
+              <strong data-i18n="what.li3.t">Eventos</strong>
+              <span data-i18n="what.li3.d">
+                Colaboramos con organizadores de eventos y campeonatos para facilitar la presencia estratégica de pilotos,
+                equipos y marcas. Coordinamos accesos, hospitality, activaciones y networking, maximizando impacto mediático
+                y oportunidades comerciales dentro y fuera del paddock.
+              </span>
+            </li>
+            <li>
+              <strong data-i18n="what.li4.t">Estrategia</strong>
+              <span data-i18n="what.li4.d">
+                Asesoramos a managers, pilotos y estructuras profesionales en la planificación comercial y de posicionamiento.
+                Definimos hojas de ruta, narrativas de carrera y estrategias de crecimiento adaptadas al ecosistema
+                del motorsport internacional.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      
+      <section class="section" id="network">
+        <h2 data-i18n="network.title">Red de valor</h2>
+        <div class="section-card">
+          <ul class="bullets">
+            <li>
+              <strong data-i18n="network.li1.t">Pilotos</strong>
+              <span data-i18n="network.li1.d">
+                Acompañamos a pilotos profesionales en todas las etapas de su carrera deportiva y comercial, desde
+                categorías formativas hasta programas de alto nivel internacional. Analizamos su rendimiento,
+                potencial de crecimiento, perfil mediático y objetivos personales para definir una estrategia realista
+                y sostenible. Facilitamos el acceso a equipos, academias, programas oficiales y tests privados.
+                Optimizamos su posicionamiento frente a sponsors y partners estratégicos.
+                Construimos trayectorias sólidas que combinan rendimiento deportivo y proyección de marca.
+              </span>
+            </li>
+            <li>
+              <strong data-i18n="network.li2.t">Equipos</strong>
+              <span data-i18n="network.li2.d">
+                Colaboramos con equipos de competición para reforzar su estructura deportiva y comercial.
+                Apoyamos la selección de pilotos adecuados según categoría, presupuesto y objetivos competitivos.
+                Conectamos a los equipos con sponsors, partners técnicos y colaboradores estratégicos.
+                Mejoramos su visibilidad ante organizadores, medios y marcas.
+                Impulsamos un crecimiento sostenible alineado con la visión a largo plazo del proyecto.
+              </span>
+            </li>
+            <li>
+              <strong data-i18n="network.li3.t">Sponsors</strong>
+              <span data-i18n="network.li3.d">
+                Asesoramos a marcas que utilizan el motorsport como plataforma de comunicación, marketing y posicionamiento.
+                Identificamos proyectos deportivos coherentes con los valores y objetivos de cada sponsor.
+                Diseñamos activaciones, derechos de imagen, hospitality y planes de visibilidad integrados.
+                Medimos impacto, retorno de inversión y exposición mediática.
+                Construimos colaboraciones estratégicas duraderas más allá de una simple presencia de logo.
+              </span>
+            </li>
+            <li>
+              <strong data-i18n="network.li4.t">Eventos</strong>
+              <span data-i18n="network.li4.d">
+                Trabajamos con organizadores de eventos y campeonatos para maximizar su alcance y atractivo.
+                Facilitamos la participación de pilotos, equipos y marcas relevantes.
+                Diseñamos experiencias de hospitality, networking y activación comercial.
+                Potenciamos la visibilidad mediática y la proyección internacional del evento.
+                Convertimos cada evento en un punto estratégico de conexión dentro del paddock.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+
+
+      
+
+      <section class="section" id="privacy">
+        <h2 data-i18n="privacy.title">Privacidad</h2>
+        <div class="section-card legal">
+          <p data-i18n="privacy.p1">Resumen: Usamos tu información únicamente para responder a tu consulta y gestionar la relación profesional.</p>
+          <p data-i18n="privacy.p2">Datos: nombre, empresa, email, contenido del mensaje y la información que nos envíes. No vendemos tus datos.</p>
+          <p data-i18n="privacy.p3">Retención: conservamos la información el tiempo necesario para prestar el servicio y cumplir obligaciones legales o contractuales.</p>
+          <p data-i18n="privacy.p4">Contacto: para acceso, rectificación o eliminación, escríbenos a pm.promotion.uae@gmail.com.</p>
+        </div>
+      </section>
+
+      <section class="section" id="disclaimer">
+        <h2 data-i18n="disclaimer.title">Disclaimer</h2>
+        <div class="section-card legal">
+          <p data-i18n="disclaimer.p1">La información de esta web es general y no constituye asesoramiento legal, financiero o profesional.</p>
+          <p data-i18n="disclaimer.p2">Cualquier colaboración está sujeta a negociación, due diligence y formalización por escrito entre las partes.</p>
+          <p data-i18n="disclaimer.p3">PM Promotion Ltd no garantiza resultados específicos; el rendimiento y la exposición dependen de factores externos.</p>
+        </div>
+      </section>
+
+      <footer>
+        <div>© <span id="year"></span> PM Promotion Ltd</div>
+        <div>
+          <a href="#privacy" data-i18n="nav.privacy">Privacidad</a> ·
+          <a href="#disclaimer" data-i18n="nav.disclaimer">Disclaimer</a>
+        </div>
+      
+      <section class="section" id="contact">
+        <h2 data-i18n="contact.title">Contacto</h2>
+        <div class="section-card contact-row">
+          <div class="contact-item">
+            <span class="contact-label" data-i18n="contact.email.t">Email</span>
+            <a href="mailto:pm.promotion.uae@gmail.com">pm.promotion.uae@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label" data-i18n="contact.base.t">Base</span>
+            <span data-i18n="contact.base.d">United Arab Emirates (UAE)</span>
+          </div>
+        </div>
+      </section>
+
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const dict = {
+      es: {
+        "nav.what":"Qué hacemos",
+        "nav.network":"Red",
+        "nav.contact":"Contacto",
+        "nav.privacy":"Privacidad",
+        "nav.disclaimer":"Disclaimer",
+
+        "hero.title":"Relaciones estratégicas<br/>en el mundo del motorsport",
+        "hero.lead":"PM Promotion Ltd (UAE) se especializa en establecer relaciones de valor entre pilotos profesionales, equipos de carreras, organizadores de eventos, sponsors y managers, creando sinergias que impulsan rendimiento, visibilidad y oportunidades reales.",
+
+        "feat.focus.k":"ENFOQUE",
+        "feat.focus.v":"Partnerships estratégicos<br/>y acuerdos de alto nivel.",
+        "feat.goal.k":"OBJETIVO",
+        "feat.goal.v":"Conectar talento, recursos<br/>y marcas con visión a largo plazo.",
+        "feat.scope.k":"ALCANCE",
+        "feat.scope.v":"Proyectos internacionales<br/>con base en UAE.",
+        "feat.style.k":"ESTILO",
+        "feat.style.v":"Discreción, profesionalidad<br/>y ejecución eficaz.",
+
+        "what.title":"Qué hacemos",
+        "what.li1.t":"Matchmaking",
+        "what.li1.d":"Diseñamos y ejecutamos conexiones estratégicas entre pilotos profesionales, equipos de competición y programas deportivos. Analizamos perfiles, objetivos, timing competitivo y contexto de cada campeonato para asegurar encajes reales, sostenibles y alineados con la proyección deportiva y comercial de cada parte.",
+        "what.li2.t":"Sponsors",
+        "what.li2.d":"Identificamos, negociamos y estructuramos acuerdos con sponsors alineados con cada proyecto. Definimos propuestas de valor claras, derechos de imagen, activaciones medibles y planes de visibilidad enfocados a generar retorno, posicionamiento y relaciones a largo plazo.",
+        "what.li3.t":"Eventos",
+        "what.li3.d":"Colaboramos con organizadores de eventos y campeonatos para facilitar la presencia estratégica de pilotos, equipos y marcas. Coordinamos accesos, hospitality, activaciones y networking, maximizando impacto mediático y oportunidades comerciales dentro y fuera del paddock.",
+        "what.li4.t":"Estrategia",
+        "what.li4.d":"Asesoramos a managers, pilotos y estructuras profesionales en la planificación comercial y de posicionamiento. Definimos hojas de ruta, narrativas de carrera y estrategias de crecimiento adaptadas al ecosistema del motorsport internacional.",
+
+        "network.title":"Red de valor",
+        "network.li1.t":"Pilotos",
+        "network.li1.d":"Acompañamos a pilotos profesionales en el desarrollo integral de su carrera, entendiendo el motorsport como una combinación de rendimiento deportivo, posicionamiento estratégico y proyección a largo plazo. Analizamos su contexto competitivo, su potencial de crecimiento y sus objetivos personales para definir oportunidades coherentes y realistas. Facilitamos el acceso a equipos, programas oficiales y estructuras competitivas adecuadas, cuidando cada paso de su evolución dentro del paddock internacional.",
+        "network.li2.t":"Equipos",
+        "network.li2.d":"Colaboramos estrechamente con equipos de competición para reforzar tanto su estructura deportiva como su dimensión comercial. Identificamos el perfil de piloto más adecuado para cada proyecto, alineando talento, presupuesto y objetivos deportivos. Además, conectamos a los equipos con sponsors y partners estratégicos, contribuyendo a mejorar su visibilidad, estabilidad y crecimiento sostenible dentro de un entorno altamente competitivo.",
+        "network.li3.t":"Sponsors",
+        "network.li3.d":"Trabajamos con sponsors y marcas que buscan en el motorsport una plataforma de posicionamiento sólida y creíble. Analizamos los valores, objetivos y audiencias de cada marca para identificar proyectos deportivos alineados con su estrategia. Diseñamos colaboraciones que van más allá de la exposición visual, integrando activaciones, derechos de imagen y presencia estratégica que generen retorno, notoriedad y relaciones duraderas.",
+        "network.li4.t":"Eventos",
+        "network.li4.d":"Apoyamos a organizadores de eventos y campeonatos en la creación de experiencias atractivas y de alto valor dentro del paddock. Facilitamos la participación de pilotos, equipos y marcas relevantes, y contribuimos a estructurar propuestas de hospitality, networking y activación comercial. Nuestro enfoque busca potenciar la proyección internacional del evento y convertirlo en un punto de encuentro estratégico para todos los actores del ecosistema.",
+
+        "contact.title":"Contacto",
+        "contact.email.t":"Email",
+        "contact.base.t":"Base",
+        "contact.base.d":"United Arab Emirates (UAE)",
+
+        "privacy.title":"Privacidad",
+        "privacy.p1":"Resumen: Usamos tu información únicamente para responder a tu consulta y gestionar la relación profesional.",
+        "privacy.p2":"Datos: nombre, empresa, email, contenido del mensaje y la información que nos envíes. No vendemos tus datos.",
+        "privacy.p3":"Retención: conservamos la información el tiempo necesario para prestar el servicio y cumplir obligaciones legales o contractuales.",
+        "privacy.p4":"Contacto: para acceso, rectificación o eliminación, escríbenos a pm.promotion.uae@gmail.com.",
+
+        "disclaimer.title":"Disclaimer",
+        "disclaimer.p1":"La información de esta web es general y no constituye asesoramiento legal, financiero o profesional.",
+        "disclaimer.p2":"Cualquier colaboración está sujeta a negociación, due diligence y formalización por escrito entre las partes.",
+        "disclaimer.p3":"PM Promotion Ltd no garantiza resultados específicos; el rendimiento y la exposición dependen de factores externos."
+      },
+
+      en: {
+        "nav.what":"What we do",
+        "nav.network":"Network",
+        "nav.contact":"Contact",
+        "nav.privacy":"Privacy",
+        "nav.disclaimer":"Disclaimer",
+
+        "hero.title":"Strategic relationships<br/>in motorsport",
+        "hero.lead":"PM Promotion Ltd (UAE) specializes in creating high‑value connections between professional drivers, racing teams, event organizers, sponsors and managers—building partnerships that support performance, visibility and real opportunities.",
+
+        "feat.focus.k":"FOCUS",
+        "feat.focus.v":"High‑level partnerships<br/>and strategic deals.",
+        "feat.goal.k":"GOAL",
+        "feat.goal.v":"Connect talent, resources<br/>and brands with long‑term vision.",
+        "feat.scope.k":"SCOPE",
+        "feat.scope.v":"International projects<br/>based in the UAE.",
+        "feat.style.k":"STYLE",
+        "feat.style.v":"Discretion, professionalism<br/>and effective execution.",
+
+        "what.title":"What we do",
+        "what.li1.t":"Matchmaking",
+        "what.li1.d":"We design and execute strategic connections between professional drivers, racing teams, and competitive programs. We analyse profiles, objectives, competitive timing, and the specific context of each championship to ensure real, sustainable matches aligned with both sporting ambition and long-term commercial projection.",
+        "what.li2.t":"Sponsorships",
+        "what.li2.d":"We identify, negotiate, and structure sponsorship agreements aligned with each project. We build clear value propositions, define image rights and deliverables, design measurable activation plans, and create visibility strategies focused on brand positioning and long-term return.",
+        "what.li3.t":"Events",
+        "what.li3.d":"We work closely with event organizers and championship promoters to enable strategic presence for drivers, teams, and brands. We coordinate access, hospitality, activations, and high-level networking, maximizing media exposure and commercial opportunities both inside and outside the paddock.",
+        "what.li4.t":"Strategy",
+        "what.li4.d":"We advise managers, drivers, and professional structures on commercial planning and positioning. We define roadmaps, career narratives, and growth strategies tailored to the international motorsport ecosystem, aligning sporting performance with long-term brand and career development.",
+
+        "network.title":"Value network",
+        "network.li1.t":"Drivers",
+        "network.li1.d":"We support professional drivers in the comprehensive development of their careers, understanding motorsport as a balance between sporting performance, strategic positioning, and long-term projection. We analyse competitive context, growth potential, and personal objectives to define coherent and realistic opportunities. We facilitate access to teams, official programs, and competitive structures, carefully guiding each step of their progression within the international paddock.",
+        "network.li2.t":"Teams",
+        "network.li2.d":"We work closely with racing teams to strengthen both their sporting structure and commercial foundation. We identify the most suitable driver profile for each project, aligning talent, budget, and competitive objectives. In parallel, we connect teams with sponsors and strategic partners, helping to increase visibility, stability, and sustainable growth in a highly competitive environment.",
+        "network.li3.t":"Sponsors",
+        "network.li3.d":"We collaborate with sponsors and brands that see motorsport as a credible platform for positioning and engagement. We analyse brand values, objectives, and target audiences to identify aligned sporting projects. Our approach goes beyond logo exposure, designing partnerships that integrate activations, image rights, and strategic presence to generate return, visibility, and long-term relationships.",
+        "network.li4.t":"Events",
+        "network.li4.d":"We support event organizers and championship promoters in creating high-value experiences within the paddock. We facilitate the involvement of relevant drivers, teams, and brands, and contribute to structuring hospitality, networking, and commercial activation initiatives. Our focus is on enhancing international projection and transforming each event into a strategic meeting point for the motorsport ecosystem.",
+
+        "contact.title":"Contact",
+        "contact.email.t":"Email",
+        "contact.base.t":"Base",
+        "contact.base.d":"United Arab Emirates (UAE)",
+
+        "privacy.title":"Privacy",
+        "privacy.p1":"Summary: We use your information only to respond to your inquiry and manage the professional relationship.",
+        "privacy.p2":"Data: name, company, email, message content and any information you share. We do not sell your data.",
+        "privacy.p3":"Retention: We keep information as needed to provide services and comply with legal or contractual obligations.",
+        "privacy.p4":"Contact: for access, correction or deletion, email pm.promotion.uae@gmail.com.",
+
+        "disclaimer.title":"Disclaimer",
+        "disclaimer.p1":"The information on this website is general and does not constitute legal, financial or professional advice.",
+        "disclaimer.p2":"Any collaboration is subject to negotiation, due diligence and written execution between the parties.",
+        "disclaimer.p3":"PM Promotion Ltd does not guarantee specific outcomes; performance and exposure depend on external factors."
+      }
+    };
+
+    function setLang(lang){
+      document.documentElement.lang = (lang === "es") ? "es" : "en";
+      localStorage.setItem("pm_lang", lang);
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        const value = dict[lang][key];
+        if (!value) return;
+
+        // Allow <br/> in titles
+        if (value.includes("<br/>")) el.innerHTML = value;
+        else el.textContent = value;
+      });
+
+      document.getElementById("btn-es").classList.toggle("active", lang === "es");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    }
+
+    document.getElementById("btn-es").addEventListener("click", () => setLang("es"));
+    document.getElementById("btn-en").addEventListener("click", () => setLang("en"));
+
+    setLang(localStorage.getItem("pm_lang") || "es");
+  </script>
+</body>
+</html>
